@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Calculadora de Imposto</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet" />
+  </head>
+  <body class="bg-light">
+    <div class="container mt-5" style="max-width: 400px">
+      <h4 class="mb-4">Calculadora de Imposto de Importação</h4>
+
+      <div class="mb-3">
+        <label class="form-label">Preço do produto (R$)</label>
+        <input
+          type="number"
+          id="preco"
+          class="form-control"
+          placeholder="Ex: 200" />
+      </div>
+
+      <button class="btn btn-primary w-100" onclick="calcular()">
+        Calcular
+      </button>
+
+      <div id="resultado" class="mt-4" style="display: none">
+        <p>Imposto (60%): <strong id="imposto"></strong></p>
+        <p>Total com imposto: <strong id="total"></strong></p>
+      </div>
+    </div>
+
+    <script>
+      function calcular() {
+        const preco = parseFloat(document.getElementById("preco").value);
+        if (isNaN(preco) || preco <= 0) {
+          alert("Digite um preço válido.");
+          return;
+        }
+
+        const imposto = preco * 0.6;
+        const total = preco + imposto;
+
+        document.getElementById("imposto").textContent =
+          "R$ " + imposto.toFixed(2);
+        document.getElementById("total").textContent = "R$ " + total.toFixed(2);
+        document.getElementById("resultado").style.display = "block";
+      }
+    </script>
+  </body>
+</html>
